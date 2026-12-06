@@ -89,10 +89,10 @@ h1 { margin: 0; max-width: 730px; font-family: Merriweather, Georgia, serif; fon
 .page-body { background: #fff; color: var(--deep-navy); color-scheme: light; padding: 1px 0 64px; }
 .section { padding-top: 64px; }
 .section--compact { padding-top: 48px; }
-.page-body h2 { margin: 0; font-family: Merriweather, Georgia, serif; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.35; font-weight: 700; text-align: center; letter-spacing: -.025em; }
+.page-body h2 { margin: 0; font-family: Merriweather, Georgia, serif; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.35; font-weight: 700; text-align: left; letter-spacing: -.025em; }
 .page-body h3 { margin: 0; font-family: Merriweather, Georgia, serif; font-size: 21px; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; }
 .page-body p { font-size: 16px; line-height: 1.6; }
-.page-body .section-lead { max-width: 930px; margin: 20px auto 34px; font-size: 20px; line-height: 1.5; text-align: center; }
+.page-body .section-lead { max-width: 930px; margin: 20px 0 34px; font-size: 20px; line-height: 1.5; text-align: left; }
 .card { border: 1px solid #dedede; border-radius: var(--radius); box-shadow: 0 1px 5px #00000024; }
 .disputes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .dispute-card { min-height: 214px; padding: 22px 20px; }
@@ -107,8 +107,8 @@ h1 { margin: 0; max-width: 730px; font-family: Merriweather, Georgia, serif; fon
 .check-list li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--bronze); }
 .check-list--warning li::before { content: '△'; width: auto; height: auto; top: 0; color: #96662f; border-radius: 0; background: none; font-size: 18px; }
 .free-analysis { padding: 40px; border: 1px solid #e6d5bd; border-radius: var(--radius); background: #f8f5f0; }
-.eyebrow { margin: 0 0 15px; color: #94632c; font-size: 14px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: .06em; }
-.free-analysis h2 { max-width: 860px; margin-inline: auto; }
+.eyebrow { margin: 0 0 15px; color: #94632c; font-size: 14px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .06em; }
+.free-analysis h2 { max-width: 860px; margin-inline: 0; }
 .free-analysis .section-lead { max-width: 820px; font-size: 18px; }
 .free-analysis__columns { gap: 24px; }
 .analysis-panel { padding: 26px; border: 1px solid #e7dfd4; border-radius: var(--radius); background: #fff; }
@@ -154,7 +154,7 @@ h1 { margin: 0; max-width: 730px; font-family: Merriweather, Georgia, serif; fon
 .contact-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 36px 32px; border-radius: var(--radius); background: var(--deep-navy); color: #fff; box-shadow: 0 1px 6px #00000038; }
 .contact-card .eyebrow { color: #d0a16a; font-size: 13px; }
 .contact-card h2 { font-size: 29px; }
-.contact-card .contact-lead { margin: 20px 0 0; color: #e2e8f0; text-align: center; }
+.contact-card .contact-lead { margin: 20px 0 0; color: #e2e8f0; text-align: left; }
 .contact-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; margin: 26px 0 0; padding: 28px 0 0; border-top: 1px solid #344256; list-style: none; }
 .contact-benefits li { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; font-size: 14px; line-height: 1.5; }
 .contact-benefits img { object-fit: contain; }
@@ -200,7 +200,7 @@ h1 { margin: 0; max-width: 730px; font-family: Merriweather, Georgia, serif; fon
   .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .expert-card { grid-template-columns: minmax(0, 1fr) 35%; gap: 28px; padding: 28px; }
   .expert-card h3 { font-size: 27px; }
-  .expert-label { position: static; display: table; margin: 18px auto 0; }
+  .expert-label { position: static; display: table; margin: 18px 0 0; }
   .certificates { grid-auto-columns: calc((100% - 48px) / 3); }
   .case-card__heading { flex-direction: column; }
   .contact-card { gap: 28px; padding: 28px; }
