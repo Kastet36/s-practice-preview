@@ -44,36 +44,19 @@ if (documentViewer && documentButtons.length) {
   const stage = documentViewer.querySelector('.document-dialog__stage');
   const status = documentViewer.querySelector('.document-dialog__status');
   const originalLink = status.querySelector('a');
-  const zoomButton = documentViewer.querySelector('[data-document-zoom]');
   let documentIndex = 0;
-
-  function setZoom(zoomed) {
-    const fitScale = zoomed ? Math.min(image.clientWidth / image.naturalWidth, image.clientHeight / image.naturalHeight) : 1;
-    const zoomWidth = image.naturalWidth * fitScale * 2;
-    documentViewer.classList.toggle('is-zoomed', zoomed);
-    image.style.width = zoomed ? `${zoomWidth}px` : '';
-    zoomButton.setAttribute('aria-pressed', String(zoomed));
-    zoomButton.querySelector('span').textContent = zoomed ? 'Уменьшить' : 'Увеличить';
-    zoomButton.querySelector('path').setAttribute('d', zoomed ? 'm15 15 5 5M7 10h6' : 'm15 15 5 5M7 10h6m-3-3v6');
-    stage.scrollTop = zoomed ? Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2) : 0;
-    stage.scrollLeft = zoomed ? Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2) : 0;
-    if (zoomed) stage.focus({ preventScroll: true });
-  }
 
   function imageReady() {
     image.hidden = false;
     status.hidden = true;
-    zoomButton.disabled = false;
     stage.setAttribute('aria-busy', 'false');
   }
 
   function showDocument(index) {
     documentIndex = (index + documentButtons.length) % documentButtons.length;
     const thumbnail = documentButtons[documentIndex].querySelector('img');
-    setZoom(false);
     document.getElementById('document-viewer-title').textContent = `Документ ${documentIndex + 1} из ${documentButtons.length}`;
     image.hidden = true;
-    zoomButton.disabled = true;
     status.hidden = false;
     status.querySelector('p').textContent = 'Загружаем документ…';
     originalLink.hidden = true;
@@ -87,7 +70,6 @@ if (documentViewer && documentButtons.length) {
   image.addEventListener('load', imageReady);
   image.addEventListener('error', () => {
     image.hidden = true;
-    zoomButton.disabled = true;
     status.hidden = false;
     status.querySelector('p').textContent = 'Не удалось загрузить документ.';
     originalLink.hidden = false;
@@ -101,11 +83,12 @@ if (documentViewer && documentButtons.length) {
   });
   documentViewer.querySelector('[data-document-previous]').addEventListener('click', () => showDocument(documentIndex - 1));
   documentViewer.querySelector('[data-document-next]').addEventListener('click', () => showDocument(documentIndex + 1));
-  zoomButton.addEventListener('click', () => setZoom(!documentViewer.classList.contains('is-zoomed')));
-  image.addEventListener('click', () => zoomButton.click());
+  stage.addEventListener('click', event => {
+    if (event.target === stage) documentViewer.close();
+  });
   documentViewer.addEventListener('keydown', event => {
     if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) {
-      const controls = [...documentViewer.querySelectorAll('button:not(:disabled), a[href], [tabindex="0"]')]
+      const controls = [...documentViewer.querySelectorAll('button, a[href]')]
         .filter(control => control.getClientRects().length > 0);
       const first = controls[0];
       const last = controls[controls.length - 1];
@@ -118,7 +101,7 @@ if (documentViewer && documentButtons.length) {
       }
       return;
     }
-    if (event.altKey || event.ctrlKey || event.metaKey || documentViewer.classList.contains('is-zoomed')) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       showDocument(documentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
