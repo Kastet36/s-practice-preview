@@ -1,0 +1,47 @@
+/* Static excerpts from the three Yandex Maps reviews, checked 2026-12-07.
+   Scoped styles are shared by both page versions; no third-party widget. */
+.sp-reviews {
+  --reviews-ink: var(--analysis-ink, #03152b);
+  --reviews-muted: var(--analysis-muted, #505b68);
+  --reviews-accent: var(--analysis-accent, #94632c);
+  --reviews-hover: var(--analysis-action-hover, #7b5025);
+  --reviews-paper: var(--analysis-paper, #f8f5f0);
+  --reviews-line: var(--analysis-line, #e2d4c2);
+  color: var(--reviews-ink);
+}
+.sp-reviews .sp-reviews__heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; }
+.sp-reviews .sp-reviews__origin { flex-shrink: 0; color: var(--reviews-muted); font-size: 14px; line-height: 1.5; }
+.sp-reviews .section-lead { max-width: 860px; }
+.sp-reviews .sp-reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sp-reviews .sp-review { display: flex; flex-direction: column; min-width: 0; padding: 28px 24px 20px; border: 1px solid var(--reviews-line); border-radius: var(--radius, 8px); background: #fff; }
+.sp-reviews .sp-review__header { display: flex; align-items: center; gap: 12px; }
+.sp-reviews .sp-review__avatar { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--reviews-paper); color: var(--reviews-accent); font-size: 14px; font-weight: 600; }
+.sp-reviews .sp-review__person { min-width: 0; }
+.sp-reviews .sp-review__name { display: block; font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.sp-reviews .sp-review__date { display: block; margin-top: 2px; color: var(--reviews-muted); font-size: 14px; line-height: 1.5; }
+.sp-reviews .sp-review__stars { display: block; align-self: flex-start; margin-top: 24px; color: var(--reviews-accent); font-size: 20px; line-height: 1; letter-spacing: 3px; }
+.sp-reviews .sp-review__quote { margin: 20px 0 0; }
+.sp-reviews .sp-review__quote p { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
+.sp-reviews .sp-review__summary { flex: 1; margin: 24px 0 20px; }
+.sp-reviews .sp-review__summary-label { display: block; color: var(--reviews-muted); font-size: 14px; line-height: 1.5; }
+.sp-reviews .sp-review__summary p { margin: 8px 0 0; font-size: 16px; line-height: 1.6; }
+.sp-reviews .sp-review__source { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding-top: 12px; border-top: 1px solid var(--reviews-line); color: var(--reviews-accent); font-size: 14px; font-weight: 600; line-height: 1.5; text-underline-offset: 4px; }
+.sp-reviews .sp-review__source svg, .sp-reviews .sp-reviews__all svg { flex: 0 0 20px; }
+.sp-reviews .sp-review__source:hover { color: var(--reviews-hover); text-decoration: underline; }
+.sp-reviews .sp-reviews__footer { display: flex; justify-content: center; margin-top: 28px; }
+.sp-reviews .sp-reviews__all { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 14px 24px; border: 1px solid var(--reviews-accent); border-radius: var(--radius, 8px); background: transparent; color: var(--reviews-accent); font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; transition: background-color .18s ease, color .18s ease; }
+.sp-reviews .sp-reviews__all:hover { background: var(--reviews-paper); color: var(--reviews-hover); }
+.sp-reviews a:focus-visible { outline: 3px solid var(--reviews-accent); outline-offset: 4px; }
+@media (max-width: 1023px) {
+  .sp-reviews .sp-reviews__grid { grid-template-columns: 1fr; }
+  .sp-reviews .sp-review { padding: 24px; }
+  .sp-reviews .sp-review__summary { flex: none; }
+}
+@media (max-width: 639px) {
+  .sp-reviews .sp-reviews__heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .sp-reviews .sp-review { padding: 24px 20px 16px; }
+  .sp-reviews .sp-review__stars { margin-top: 20px; }
+  .sp-reviews .sp-review__quote p { font-size: 17px; }
+  .sp-reviews .sp-reviews__all { width: 100%; padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-reviews .sp-reviews__all { transition: none; } }
