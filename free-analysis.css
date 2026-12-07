@@ -265,7 +265,6 @@ details[open] > summary .disclosure-mark::after { display: none; }
 .analysis-content .sp-reviews--full-text .sp-review__expand span { font-size: 22px; font-weight: 400; }
 .analysis-content .sp-reviews--full-text .sp-review__expand:hover { color: var(--analysis-action-hover); text-decoration: underline; }
 .analysis-content .sp-reviews--full-text .sp-review__expand:focus-visible { outline: 3px solid var(--analysis-accent); outline-offset: 4px; }
-.analysis-content .sp-reviews--full-text .sp-review__source { flex: 0 0 auto; }
 .analysis-content .review-dialog__text { margin: 24px 0 0; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .analysis-content .review-dialog .review-dialog__stars { display: block; color: var(--analysis-accent); font-size: 20px; line-height: 1; letter-spacing: 3px; }
 @media (min-width: 1024px) and (max-width: 1199px) { .analysis-content .sp-reviews--full-text .sp-review { height: 572px; } }
