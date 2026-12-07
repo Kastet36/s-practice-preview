@@ -1,5 +1,5 @@
-/* Shared roles for the separate version. The header, hero and dispute section
-   retain their original typography and layout. */
+/* Shared typography for the working page. The header and hero retain their
+   original styles; all following sections share heading and description roles. */
 :root {
   --analysis-title-font: Merriweather, Georgia, serif;
   --analysis-body-font: Inter, Arial, sans-serif;
@@ -22,13 +22,14 @@
 }
 
 /* Type roles: section, compact heading, card heading, lead, body and caption. */
+.page-body .section-title { overflow-wrap: anywhere; margin: 0; font-family: var(--analysis-title-font); font-size: var(--analysis-section-size); font-weight: 700; line-height: 1.35; letter-spacing: -.025em; text-align: left; }
 .analysis-content { font-family: var(--analysis-body-font); color: var(--analysis-ink); font-size: var(--analysis-body-size); line-height: 1.6; }
 .analysis-content h2 { font-family: var(--analysis-title-font); font-size: var(--analysis-section-size); font-weight: 700; line-height: 1.35; letter-spacing: -.025em; }
 .analysis-content h3, .analysis-content .analyst-card__insights h4, .analysis-content .analyst-card__identity h4 { margin: 0; font-family: var(--analysis-title-font); font-size: var(--analysis-card-size); font-weight: 700; line-height: 1.35; letter-spacing: -.015em; }
 .analysis-content h4 { font-family: var(--analysis-body-font); font-size: var(--analysis-body-size); font-weight: 600; line-height: 1.5; }
 .analysis-content p { font-size: var(--analysis-body-size); font-weight: 400; line-height: 1.6; }
 .analysis-content strong { font-weight: 600; }
-.analysis-content .section-lead { font-size: var(--analysis-lead-size); line-height: 1.5; }
+.page-body .section-lead { margin: 20px 0 34px; font-family: var(--analysis-body-font); font-size: var(--analysis-lead-size); font-weight: 400; line-height: 1.5; letter-spacing: normal; text-align: left; }
 .analysis-content .eyebrow { color: var(--analysis-accent); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.5; }
 .analysis-content .free-offer__action p, .analysis-content .contact-scope { color: var(--analysis-muted); font-size: var(--analysis-caption-size); line-height: 1.5; }
 .analysis-content .button, .analysis-footer .button { border-color: var(--analysis-accent); background: var(--analysis-accent); color: var(--analysis-inverse); font-family: var(--analysis-body-font); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.4; }
@@ -37,7 +38,7 @@
 .analysis-content .button--light-outline:hover { background: #f8f5f0; }
 
 .free-offer { padding: 40px; border: 1px solid #e6d5bd; border-radius: var(--radius); background: #f8f5f0; }
-.free-offer .section-lead { max-width: 860px; margin-bottom: 28px; }
+.free-offer .section-lead { max-width: 860px; }
 .free-offer__results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .free-offer__result { padding: 24px; border: 1px solid #e7dfd4; border-radius: var(--radius); background: #fff; }
 .free-offer__result p { margin: 14px 0 0; color: var(--analysis-muted); }
@@ -95,7 +96,6 @@
 .case-dialog__chapter + .case-dialog__chapter { margin-top: 24px; }
 .analysis-content .case-dialog__source { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #ded8cf; color: var(--analysis-accent); font-size: var(--analysis-caption-size); line-height: 1.5; }
 .case-dialog__source a { text-decoration: underline; text-underline-offset: 3px; }
-.analysis-content .contact-card h2 { font-size: var(--analysis-compact-size); }
 .analysis-content .contact-card .eyebrow { color: var(--analysis-accent-inverse); }
 .analysis-content .contact-card .contact-lead, .analysis-content .contact-scope { color: var(--analysis-inverse-muted); }
 .free-contact__questions { margin-top: 28px; }
@@ -195,6 +195,7 @@ details[open] > summary .disclosure-mark::after { display: none; }
 .free-contact .button--file .detail-icon { width: 20px; height: 20px; color: var(--analysis-accent-inverse); }
 
 @media (max-width: 1023px) {
+  .analysis-content .free-contact { grid-template-columns: minmax(0, 1fr); }
   .free-offer__result { padding: 20px; }
   .free-offer__results, .free-offer__steps { gap: 16px; }
   .analyst-card__identity { padding: 28px; }
@@ -216,6 +217,7 @@ details[open] > summary .disclosure-mark::after { display: none; }
   .document-dialog__previous { left: calc(50% - 56px); }
   .document-dialog__next { right: calc(50% - 56px); }
   :root { --analysis-section-size: 28px; --analysis-lead-size: 17px; }
+  .page-body .section-lead { margin: 18px 0 26px; }
   .free-offer { padding: 28px; }
   .free-offer__results, .free-offer__steps { grid-template-columns: 1fr; }
   .free-offer__result { padding: 22px; }
@@ -253,6 +255,8 @@ details[open] > summary .disclosure-mark::after { display: none; }
   .analyst-card__credentials summary { min-height: 44px; }
 }
 
+
+@media (max-width: 359px) { :root { --analysis-section-size: 26px; } }
 
 /* The active page shows the original review text, without dates or avatars.
    Fixed card heights preserve the previous review block; the dialog holds the full text. */
