@@ -39,12 +39,55 @@ document.querySelectorAll('.case-dialog, .document-dialog').forEach(dialog => {
 const documentButtons = [...document.querySelectorAll('[data-document-open]')];
 const documentViewer = document.getElementById('document-viewer');
 
+const documentGallery = document.querySelector('.certificates');
+if (documentGallery) {
+  let drag = null;
+  let suppressClick = false;
+  documentGallery.addEventListener('dragstart', event => event.preventDefault());
+  documentGallery.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, scroll: documentGallery.scrollLeft, moved: false };
+  });
+  documentGallery.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(event.clientY - drag.y)) {
+      drag.moved = true;
+      documentGallery.setPointerCapture(event.pointerId);
+      documentGallery.classList.add('is-dragging');
+    }
+    if (drag.moved) {
+      event.preventDefault();
+      documentGallery.scrollLeft = drag.scroll - dx;
+    }
+  });
+  function finishGalleryDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    suppressClick = drag.moved;
+    if (documentGallery.hasPointerCapture(event.pointerId)) documentGallery.releasePointerCapture(event.pointerId);
+    documentGallery.classList.remove('is-dragging');
+    drag = null;
+  }
+  documentGallery.addEventListener('pointerup', finishGalleryDrag);
+  documentGallery.addEventListener('pointercancel', finishGalleryDrag);
+  documentGallery.addEventListener('keydown', () => { suppressClick = false; });
+  documentGallery.addEventListener('click', event => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+}
+
 if (documentViewer && documentButtons.length) {
   const image = documentViewer.querySelector('.document-dialog__image');
   const stage = documentViewer.querySelector('.document-dialog__stage');
   const status = documentViewer.querySelector('.document-dialog__status');
   const originalLink = status.querySelector('a');
   let documentIndex = 0;
+  let viewerDrag = null;
+  let suppressStageClick = false;
 
   function imageReady() {
     image.hidden = false;
@@ -83,7 +126,41 @@ if (documentViewer && documentButtons.length) {
   });
   documentViewer.querySelector('[data-document-previous]').addEventListener('click', () => showDocument(documentIndex - 1));
   documentViewer.querySelector('[data-document-next]').addEventListener('click', () => showDocument(documentIndex + 1));
+  function clearViewerDrag() {
+    if (viewerDrag && stage.hasPointerCapture(viewerDrag.id)) stage.releasePointerCapture(viewerDrag.id);
+    viewerDrag = null;
+    stage.classList.remove('is-dragging');
+  }
+  stage.addEventListener('pointerdown', event => {
+    suppressStageClick = false;
+    if (!event.isPrimary) { clearViewerDrag(); return; }
+    if (event.button !== 0 || event.target.closest('a')) return;
+    viewerDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!viewerDrag || event.pointerId !== viewerDrag.id) return;
+    const dx = event.clientX - viewerDrag.x;
+    if (!viewerDrag.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(event.clientY - viewerDrag.y)) {
+      viewerDrag.moved = true;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add('is-dragging');
+    }
+    if (viewerDrag.moved) event.preventDefault();
+  });
+  stage.addEventListener('pointerup', event => {
+    if (!viewerDrag || event.pointerId !== viewerDrag.id) return;
+    const dx = event.clientX - viewerDrag.x;
+    const dy = event.clientY - viewerDrag.y;
+    suppressStageClick = viewerDrag.moved;
+    clearViewerDrag();
+    if (Math.abs(dx) >= Math.min(80, stage.clientWidth * .15) && Math.abs(dx) > Math.abs(dy)) {
+      showDocument(documentIndex + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener('pointercancel', clearViewerDrag);
+  documentViewer.addEventListener('close', clearViewerDrag);
   stage.addEventListener('click', event => {
+    if (suppressStageClick) { suppressStageClick = false; return; }
     if (event.target === stage) documentViewer.close();
   });
   documentViewer.addEventListener('keydown', event => {
