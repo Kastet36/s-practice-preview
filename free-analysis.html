@@ -13,9 +13,9 @@
   <link rel="preload" as="image" href="https://static.tildacdn.com/tild3037-3762-4565-b636-323239613931/bg-nedvizhimost1.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./free-analysis.css?v=9">
+  <link rel="stylesheet" href="./free-analysis.css?v=10">
   <script src="./script.js" defer></script>
-  <script src="./free-analysis.js?v=6" defer></script>
+  <script src="./free-analysis.js?v=7" defer></script>
   <link rel="stylesheet" href="./reviews.css?v=1">
 </head>
 <body>
@@ -242,66 +242,57 @@
         </div>
       </dialog>
 
-      <section class="section container sp-reviews" aria-labelledby="sp-reviews-title" id="reviews">
+      <section class="section container sp-reviews sp-reviews--full-text" aria-labelledby="sp-reviews-title" id="reviews">
         <div class="sp-reviews__heading">
           <h2 id="sp-reviews-title">Отзывы наших клиентов</h2>
           <span class="sp-reviews__origin">Яндекс Карты</span>
         </div>
-        <p class="section-lead">Клиенты о работе с Константином Силантьевым в разных судебных спорах. Короткие выдержки из отзывов; полные тексты доступны на Яндекс Картах.</p>
+        <p class="section-lead">Клиенты о работе с Константином Силантьевым в разных судебных спорах.</p>
         <div class="sp-reviews__grid">
           <article class="sp-review" aria-labelledby="sp-review-andrey">
-            <header class="sp-review__header">
-              <span class="sp-review__avatar" aria-hidden="true">АП</span>
-              <div class="sp-review__person">
-                <span class="sp-review__name" id="sp-review-andrey">Андрей Паршин</span>
-                <time class="sp-review__date" datetime="2026-12-03">3 декабря 2026</time>
-              </div>
-            </header>
+            <header class="sp-review__header"><span class="sp-review__name" id="sp-review-andrey">Андрей Паршин</span></header>
             <span class="sp-review__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
-            <blockquote class="sp-review__quote"><p>«Достаточно в короткие сроки и за разумные деньги проблема была решена положительно.»</p></blockquote>
-            <div class="sp-review__summary">
-              <span class="sp-review__summary-label">Краткое содержание отзыва</span>
-              <p>После личной встречи с Константином клиенту стали понятны плюсы и минусы его ситуации, стратегия и следующие шаги. Вопрос удалось решить в его пользу.</p>
-            </div>
-            <a class="sp-review__source" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Читать отзыв Андрей Паршин на Яндекс Картах (в новой вкладке)">Читать на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <div class="sp-review__excerpt"><p class="sp-review__text">Здравствуйте.
+Меня зовут Андрей Николаевич.
+Хочу оставить свой отзыв о ПРОФЕССИОНАЛЬНОЙ работе Силантьева Константина Юрьевича.&#32;
+Когда у меня возникла судебная,юридическая проблема я обратился к Константину. На личной встрече были обсуждены все плюсы и минусы моего вопроса, разработана стратегия решения и дальнейшие действия.
+Достаточно в короткие сроки и за разумные деньги проблема была решена положительно. В дальнейшем если опять возникнут юридические вопросы буду обращаться к Константину.
+Рекомедую как грамотного специалиста.</p></div>
+            <button type="button" class="sp-review__expand" data-review-open aria-haspopup="dialog" aria-controls="review-full-text" aria-label="Читать полностью: отзыв — Андрей Паршин">Читать полностью <span aria-hidden="true">+</span></button>
+            <a class="sp-review__source" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Отзыв на Яндекс Картах — Андрей Паршин (в новой вкладке)">Читать на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </article>
           <article class="sp-review" aria-labelledby="sp-review-alexandra">
-            <header class="sp-review__header">
-              <span class="sp-review__avatar" aria-hidden="true">АС</span>
-              <div class="sp-review__person">
-                <span class="sp-review__name" id="sp-review-alexandra">Александра С.</span>
-                <time class="sp-review__date" datetime="2026-12-03">3 декабря 2026</time>
-              </div>
-            </header>
+            <header class="sp-review__header"><span class="sp-review__name" id="sp-review-alexandra">Александра С.</span></header>
             <span class="sp-review__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
-            <blockquote class="sp-review__quote"><p>«Константин сделал невозможное!»</p></blockquote>
-            <div class="sp-review__summary">
-              <span class="sp-review__summary-label">Краткое содержание отзыва</span>
-              <p>Клиентка обратилась по трудовому спору без оригинала трудового договора. Константин собрал доказательства; с работодателя взыскали задолженность по зарплате, выходное пособие, проценты и компенсацию морального вреда.</p>
-            </div>
-            <a class="sp-review__source" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Читать отзыв Александра С. на Яндекс Картах (в новой вкладке)">Читать на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <div class="sp-review__excerpt"><p class="sp-review__text">Обращалась к Константину по трудовому спору. В результате с работодателя взыскали и невыплаченную зарплату и выходное пособие и проценты и моральный вред. При том, что в успех мы не верили, поскольку оригинала трудового договора на руках не было, лишь рабочие переписки. Константину пришлось по крупицам собирать доказательства, что-то запросить в Государственной инспекции труба, что-то в СФР,  опросить сотрудников и много всего было сделано. Константин сделал невозможное!</p></div>
+            <button type="button" class="sp-review__expand" data-review-open aria-haspopup="dialog" aria-controls="review-full-text" aria-label="Читать полностью: отзыв — Александра С.">Читать полностью <span aria-hidden="true">+</span></button>
+            <a class="sp-review__source" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Отзыв на Яндекс Картах — Александра С. (в новой вкладке)">Читать на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </article>
           <article class="sp-review" aria-labelledby="sp-review-roseolo">
-            <header class="sp-review__header">
-              <span class="sp-review__avatar" aria-hidden="true">R</span>
-              <div class="sp-review__person">
-                <span class="sp-review__name" id="sp-review-roseolo">Roseolo</span>
-                <time class="sp-review__date" datetime="2026-12-07">7 декабря 2026</time>
-              </div>
-            </header>
+            <header class="sp-review__header"><span class="sp-review__name" id="sp-review-roseolo">Roseolo</span></header>
             <span class="sp-review__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
-            <blockquote class="sp-review__quote"><p>«Константин полностью владеет ситуацией»</p></blockquote>
-            <div class="sp-review__summary">
-              <span class="sp-review__summary-label">Краткое содержание отзыва</span>
-              <p>Предприниматель описывает отмену постановлений об административной ответственности. Константин вёл дела на всех стадиях, а после положительных судебных решений продолжил помогать с возвратом изъятого имущества.</p>
-            </div>
-            <a class="sp-review__source" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Читать отзыв Roseolo на Яндекс Картах (в новой вкладке)">Читать на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <div class="sp-review__excerpt"><p class="sp-review__text">Хочу выразить искреннюю благодарность талантливому юристу Константину Силантьеву, который под ключ вёл и выиграл мои дела по оспариванию постановлений Комитета по контролю за имуществом о привлечении меня к административной ответственности. Отмена данных постановлений имела колоссальное значение для моего бизнеса, поскольку в противном случае осуществление уличной торговли было бы невозможно. При этом, в Питере  с такой проблемой массово столкнулся малый и средний бизнес в сфере мелкорозничной торговли, и лишь нам с Константином удалось в судебном порядке отстоять свою позицию.  Константин сопровождал меня на всех стадиях, начиная с составления протоколов об административных правонарушениях и заканчивая получением положительных судебных  решений. А точнее даже, не сопровождал, а полностью занимался процессом, я фактически присутствовал лишь один раз на составлении протокола, после чего осознал, что в моём присутствии нет необходимости - Константин полностью владеет ситуацией и у него всегда продумано несколько запасных ходов. Кроме того, сейчас я на стадии возвращения изъятого в рамках административных дел имущества, и казалось бы, работа Константина была окончена ещё на стадии выигрыша дел, но он продолжает меня консультировать, делать запросы, взаимодействовать с организацией-хранителем изъятых товара в целях оперативного возврата имущества. Я счастлив, что наконец-то нашёл своего юриста, который не пытается развести клиента на деньги, беря плату за каждую написанную пустяковую бумажку. К другим юристам я больше  ни ногой.</p></div>
+            <button type="button" class="sp-review__expand" data-review-open aria-haspopup="dialog" aria-controls="review-full-text" aria-label="Читать полностью: отзыв — Roseolo">Читать полностью <span aria-hidden="true">+</span></button>
+            <a class="sp-review__source" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Отзыв на Яндекс Картах — Roseolo (в новой вкладке)">Читать на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </article>
         </div>
         <div class="sp-reviews__footer">
           <a class="sp-reviews__all" href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Все отзывы на Яндекс Картах (в новой вкладке)">Все отзывы на Яндекс Картах <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         </div>
       </section>
+
+      <dialog class="case-dialog review-dialog" id="review-full-text" aria-labelledby="review-full-title">
+        <div class="case-dialog__header">
+          <p class="eyebrow">Отзыв с Яндекс Карт</p>
+          <button type="button" class="case-dialog__close" data-review-close autofocus>Закрыть <span aria-hidden="true">×</span></button>
+        </div>
+        <div class="case-dialog__body">
+          <h2 id="review-full-title"></h2>
+          <span class="sp-review__stars review-dialog__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
+          <p class="review-dialog__text"></p>
+          <p class="case-dialog__source"><a href="https://yandex.ru/maps/org/s_praktika/203784804975/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Отзыв на Яндекс Картах (в новой вкладке)">Читать на Яндекс Картах <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </dialog>
 
       <section class="section container" aria-labelledby="contact-title" id="contact">
         <div class="contact-card free-contact">

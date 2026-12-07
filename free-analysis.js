@@ -1,4 +1,4 @@
-// Main calls to action remain visual placeholders. Cases and documents have viewers.
+// Main calls to action remain visual placeholders. Cases, documents and reviews have viewers.
 let dialogOpener = null;
 let savedPageOverflow = '';
 let savedPageScroll = 0;
@@ -19,8 +19,32 @@ document.querySelectorAll('[data-case-open]').forEach(button => {
   });
 });
 
+const reviewDialog = document.getElementById('review-full-text');
+if (reviewDialog) {
+  const reviewExcerpts = [...document.querySelectorAll('.sp-review__excerpt')];
+  function updateReviewExcerpts() {
+    reviewExcerpts.forEach(excerpt => {
+      excerpt.classList.toggle('is-truncated', excerpt.scrollHeight > excerpt.clientHeight + 1);
+    });
+  }
+  const reviewResizeObserver = new ResizeObserver(updateReviewExcerpts);
+  reviewExcerpts.forEach(excerpt => {
+    reviewResizeObserver.observe(excerpt);
+    reviewResizeObserver.observe(excerpt.querySelector('.sp-review__text'));
+  });
+  updateReviewExcerpts();
+  document.querySelectorAll('[data-review-open]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.sp-review');
+      reviewDialog.querySelector('#review-full-title').textContent = card.querySelector('.sp-review__name').textContent;
+      reviewDialog.querySelector('.review-dialog__text').textContent = card.querySelector('.sp-review__text').textContent;
+      openPreview(reviewDialog, button);
+    });
+  });
+}
+
 document.querySelectorAll('.case-dialog, .document-dialog').forEach(dialog => {
-  dialog.querySelector('[data-case-close], [data-document-close]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-case-close], [data-document-close], [data-review-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     const bounds = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();

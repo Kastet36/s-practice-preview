@@ -250,3 +250,23 @@ details[open] > summary .disclosure-mark::after { display: none; }
   .analyst-card__credentials { margin-inline: 20px; }
   .analyst-card__credentials summary { min-height: 44px; }
 }
+
+
+/* The active page shows the original review text, without dates or avatars.
+   Fixed card heights preserve the previous review block; the dialog holds the full text. */
+.analysis-content .sp-reviews--full-text .sp-review { height: 520px; }
+.analysis-content .sp-reviews--full-text .sp-review__header { min-height: 24px; }
+.analysis-content .sp-reviews--full-text .sp-review__excerpt { flex: 1; min-height: 0; overflow: hidden; margin-top: 20px; position: relative; }
+.analysis-content .sp-reviews--full-text .sp-review__text { margin: 0; color: var(--analysis-ink); font-size: 16px; font-weight: 400; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.analysis-content .sp-reviews--full-text .sp-review__excerpt.is-truncated::after { content: ''; position: absolute; inset: auto 0 0; height: 28px; background: linear-gradient(transparent, #fff); pointer-events: none; }
+.analysis-content .sp-reviews--full-text .sp-review__expand { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 8px 0; padding: 8px 0; border: 0; background: transparent; color: var(--analysis-accent); font: inherit; font-size: 14px; font-weight: 600; text-align: left; text-underline-offset: 4px; cursor: pointer; }
+.analysis-content .sp-reviews--full-text .sp-review__expand span { font-size: 22px; font-weight: 400; }
+.analysis-content .sp-reviews--full-text .sp-review__expand:hover { color: var(--analysis-action-hover); text-decoration: underline; }
+.analysis-content .sp-reviews--full-text .sp-review__expand:focus-visible { outline: 3px solid var(--analysis-accent); outline-offset: 4px; }
+.analysis-content .sp-reviews--full-text .sp-review__source { flex: 0 0 auto; }
+.analysis-content .review-dialog__text { margin: 24px 0 0; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.analysis-content .review-dialog .review-dialog__stars { display: block; color: var(--analysis-accent); font-size: 20px; line-height: 1; letter-spacing: 3px; }
+@media (min-width: 1024px) and (max-width: 1199px) { .analysis-content .sp-reviews--full-text .sp-review { height: 572px; } }
+@media (min-width: 640px) and (max-width: 1023px) { .analysis-content .sp-reviews--full-text .sp-review { height: 392px; } }
+@media (max-width: 639px) { .analysis-content .sp-reviews--full-text .sp-review { height: 504px; } }
+@media (max-width: 359px) { .analysis-content .sp-reviews--full-text .sp-review { height: 580px; } }
