@@ -57,8 +57,8 @@
 .analyst-card { margin-top: 28px; overflow: hidden; border: 1px solid var(--deep-navy); border-radius: var(--radius); background: var(--deep-navy); color: var(--analysis-inverse); }
 .analyst-card__intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
 .analyst-card__identity { min-width: 0; padding: 40px; align-self: start; }
-.analysis-content .analyst-card__identity h3 { font-size: var(--analysis-compact-size); }
-.analyst-card__role { margin: 10px 0 28px; color: var(--analysis-inverse-muted); }
+.analysis-content .analyst-card__identity h3, .analysis-content .contact-card .section-title { font-family: var(--analysis-title-font); font-size: var(--analysis-compact-size); font-weight: 700; line-height: 1.35; letter-spacing: -.015em; text-align: left; }
+.analysis-content .analyst-card__role, .analysis-content .contact-card .contact-lead { margin: 10px 0 28px; color: var(--analysis-inverse-muted); font-family: var(--analysis-body-font); font-size: var(--analysis-body-size); font-weight: 400; line-height: 1.6; letter-spacing: normal; text-align: left; }
 .analyst-card__description { margin: 12px 0 0; color: var(--analysis-inverse-muted); }
 .analyst-card__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid #344256; list-style: none; }
 .analyst-card__facts li { display: flex; flex-direction: column; gap: 6px; font-size: var(--analysis-body-size); line-height: 1.6; }
@@ -250,7 +250,7 @@ details[open] > summary .disclosure-mark::after { display: none; }
   .analyst-card { margin-top: 24px; }
   .analyst-card__identity { padding: 24px 20px; }
   .analyst-card__portrait { padding: 24px 20px; }
-  .analyst-card__role { margin-bottom: 24px; }
+  .analysis-content .analyst-card__role, .analysis-content .contact-card .contact-lead { margin-bottom: 24px; }
   .analyst-card__facts { grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
   .analyst-card__approach { padding: 24px 20px; }
   .analyst-card__credentials { margin-inline: 20px; }
