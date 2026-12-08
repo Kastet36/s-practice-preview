@@ -1,5 +1,5 @@
-/* Shared typography for the working page. The header and hero retain their
-   original styles; all following sections share heading and description roles. */
+/* Shared typography for the working page. The hero description and following
+   sections share the lead role; the header and hero title retain their styles. */
 :root {
   --analysis-title-font: Merriweather, Georgia, serif;
   --analysis-body-font: Inter, Arial, sans-serif;
@@ -29,7 +29,9 @@
 .analysis-content h4 { font-family: var(--analysis-body-font); font-size: var(--analysis-body-size); font-weight: 600; line-height: 1.5; }
 .analysis-content p { font-size: var(--analysis-body-size); font-weight: 400; line-height: 1.6; }
 .analysis-content strong { font-weight: 600; }
-.page-body .section-lead { margin: 20px 0 34px; font-family: var(--analysis-body-font); font-size: var(--analysis-lead-size); font-weight: 400; line-height: 1.5; letter-spacing: normal; text-align: left; }
+.hero .section-lead, .page-body .section-lead { font-family: var(--analysis-body-font); font-size: var(--analysis-lead-size); font-weight: 400; line-height: 1.5; letter-spacing: normal; text-align: left; }
+.hero .section-lead { color: var(--analysis-inverse-muted); }
+.page-body .section-lead { margin: 20px 0 34px; }
 .analysis-content .eyebrow { color: var(--analysis-accent); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.5; }
 .analysis-content .free-offer__action p, .analysis-content .contact-scope { color: var(--analysis-muted); font-size: var(--analysis-caption-size); line-height: 1.5; }
 .analysis-content .button, .analysis-footer .button { border-color: var(--analysis-accent); background: var(--analysis-accent); color: var(--analysis-inverse); font-family: var(--analysis-body-font); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.4; }
