@@ -192,9 +192,6 @@ details[open] > summary .disclosure-mark::after { display: none; }
 .analysis-content .case-dialog__result h3 { color: var(--analysis-accent); }
 .free-contact { border-top: 3px solid var(--analysis-accent-inverse); }
 .free-contact__questions details { padding-block: 12px; }
-.free-contact .button--file { gap: 12px; border-color: var(--analysis-accent-inverse); background: transparent; color: var(--analysis-inverse); box-shadow: none; }
-.free-contact .button--file:hover { background: #d0a16a14; }
-.free-contact .button--file .detail-icon { width: 20px; height: 20px; color: var(--analysis-accent-inverse); }
 
 @media (max-width: 1023px) {
   .analysis-content .free-contact { grid-template-columns: minmax(0, 1fr); }
