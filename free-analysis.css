@@ -275,6 +275,26 @@ details[open] > summary .disclosure-mark::after { display: none; }
 @media (max-width: 639px) { .analysis-content .sp-reviews--full-text .sp-review { height: 504px; } }
 @media (max-width: 359px) { .analysis-content .sp-reviews--full-text .sp-review { height: 580px; } }
 
-.analysis-content .sp-reviews--full-text .sp-reviews__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: 12px; }
+.analysis-content .sp-reviews--full-text .sp-reviews__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; }
 .analysis-content .sp-reviews--full-text .sp-review { scroll-snap-align: start; }
 @media (min-width: 1024px) { .analysis-content .sp-reviews--full-text .sp-reviews__grid { grid-auto-columns: calc((100% - 40px) / 3); } }
+
+.analysis-content .sp-reviews__grid::-webkit-scrollbar { display: none; }
+.sp-reviews__track { position: relative; }
+.sp-reviews__arrow { position: absolute; top: 50%; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--analysis-line); border-radius: 50%; background: #fff; color: var(--analysis-accent); cursor: pointer; transform: translateY(-50%); }
+.sp-reviews__arrow--prev { left: -56px; }
+.sp-reviews__arrow--next { right: -56px; }
+.sp-reviews__arrow:hover { border-color: var(--analysis-accent); background: var(--analysis-paper); }
+.sp-reviews__arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
+.sp-reviews__arrow:focus-visible { outline: 2px solid var(--analysis-accent); outline-offset: 3px; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sp-reviews__track { padding-inline: 52px; }
+  .sp-reviews__arrow--prev { left: 0; }
+  .sp-reviews__arrow--next { right: 0; }
+}
+@media (max-width: 1023px) {
+  .sp-reviews__track { margin-bottom: 64px; }
+  .sp-reviews__arrow { top: auto; bottom: -56px; transform: none; }
+  .sp-reviews__arrow--prev { left: 0; }
+  .sp-reviews__arrow--next { right: 0; }
+}

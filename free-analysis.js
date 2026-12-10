@@ -209,3 +209,23 @@ if (documentViewer && documentButtons.length) {
     }
   });
 }
+
+const reviewsTrack = document.getElementById('reviews-track');
+if (reviewsTrack) {
+  const previous = document.querySelector('[data-reviews-prev]');
+  const next = document.querySelector('[data-reviews-next]');
+  function updateReviewArrows() {
+    previous.setAttribute('aria-disabled', String(reviewsTrack.scrollLeft <= 1));
+    next.setAttribute('aria-disabled', String(reviewsTrack.scrollLeft >= reviewsTrack.scrollWidth - reviewsTrack.clientWidth - 1));
+  }
+  function moveReview(direction) {
+    const card = reviewsTrack.querySelector('.sp-review');
+    const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(reviewsTrack).columnGap);
+    reviewsTrack.scrollBy({ left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+  previous.addEventListener('click', () => { if (previous.getAttribute('aria-disabled') !== 'true') moveReview(-1); });
+  next.addEventListener('click', () => { if (next.getAttribute('aria-disabled') !== 'true') moveReview(1); });
+  reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
+  new ResizeObserver(updateReviewArrows).observe(reviewsTrack);
+  updateReviewArrows();
+}
