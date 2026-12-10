@@ -274,3 +274,5 @@ details[open] > summary .disclosure-mark::after { display: none; }
 @media (min-width: 640px) and (max-width: 1023px) { .analysis-content .sp-reviews--full-text .sp-review { height: 392px; } }
 @media (max-width: 639px) { .analysis-content .sp-reviews--full-text .sp-review { height: 504px; } }
 @media (max-width: 359px) { .analysis-content .sp-reviews--full-text .sp-review { height: 580px; } }
+
+@media (min-width: 1024px) { .analysis-content .sp-reviews--full-text .sp-reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
