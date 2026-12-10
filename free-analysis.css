@@ -1,6 +1,7 @@
 /* Shared typography for the working page. The hero description and following
    sections share the lead role; the header and hero title retain their styles. */
 :root {
+  --navy: var(--deep-navy);
   --analysis-title-font: Merriweather, Georgia, serif;
   --analysis-body-font: Inter, Arial, sans-serif;
   --analysis-section-size: 40px;
