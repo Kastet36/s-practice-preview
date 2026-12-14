@@ -1,3 +1,19 @@
+// Yandex Direct expands {gbid} to the ad group ID in utm_content.
+const heroHeadlines = new Map([
+  ['5839530153', 'Консультация адвоката по недвижимости'],
+  ['5839530147', 'Юрист по жилищным спорам'],
+  ['5839530148', 'Помощь юриста при выселении через суд'],
+  ['5839530149', 'Консультация юриста по выписке из квартиры через суд'],
+  ['5839530150', 'Юрист по спорам с Росреестром'],
+  ['5839530152', 'Помощь юриста при разделе квартиры, дома или участка'],
+  ['5839530154', 'Консультация юриста по имущественным спорам'],
+]);
+const adGroupId = new URLSearchParams(window.location.search).get('utm_content');
+const heroHeadline = heroHeadlines.get(adGroupId);
+if (heroHeadline) {
+  document.getElementById('hero-title').textContent = heroHeadline;
+}
+
 // Main calls to action remain visual placeholders. Cases, documents and reviews have viewers.
 let dialogOpener = null;
 let savedPageOverflow = '';
