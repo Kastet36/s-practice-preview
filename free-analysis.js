@@ -1,15 +1,15 @@
-// Yandex Direct expands {gbid} to the ad group ID in utm_content.
+// Static utm_content values are shared across ad campaigns.
 const heroHeadlines = new Map([
-  ['5839530153', 'Консультация адвоката по недвижимости'],
-  ['5839530147', 'Юрист по жилищным спорам'],
-  ['5839530148', 'Помощь юриста при выселении через суд'],
-  ['5839530149', 'Консультация юриста по выписке из квартиры через суд'],
-  ['5839530150', 'Юрист по спорам с Росреестром'],
-  ['5839530152', 'Помощь юриста при разделе квартиры, дома или участка'],
-  ['5839530154', 'Консультация юриста по имущественным спорам'],
+  ['advokat_nedvizhimost', 'Консультация адвоката по недвижимости'],
+  ['zhilishchnye_spory', 'Юрист по жилищным спорам'],
+  ['vyselenie', 'Помощь юриста при выселении через суд'],
+  ['vypiska', 'Консультация юриста по выписке из квартиры через суд'],
+  ['rosreestr', 'Юрист по спорам с Росреестром'],
+  ['razdel_nedvizhimosti', 'Помощь юриста при разделе квартиры, дома или участка'],
+  ['imushchestvennye_spory', 'Консультация юриста по имущественным спорам'],
 ]);
-const adGroupId = new URLSearchParams(window.location.search).get('utm_content');
-const heroHeadline = heroHeadlines.get(adGroupId);
+const utmContent = new URLSearchParams(window.location.search).get('utm_content');
+const heroHeadline = heroHeadlines.get(utmContent);
 if (heroHeadline) {
   document.getElementById('hero-title').textContent = heroHeadline;
 }
