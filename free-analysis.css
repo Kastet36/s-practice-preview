@@ -35,8 +35,8 @@
 .page-body .section-lead { margin: 20px 0 34px; }
 .analysis-content .eyebrow { color: var(--analysis-accent); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.5; }
 .analysis-content .free-offer__action p, .analysis-content .contact-scope { color: var(--analysis-muted); font-size: var(--analysis-caption-size); line-height: 1.5; }
-.analysis-content .button, .analysis-footer .button { border-color: var(--analysis-accent); background: var(--analysis-accent); color: var(--analysis-inverse); font-family: var(--analysis-body-font); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.4; }
-.analysis-content .button:hover, .analysis-footer .button:hover { border-color: var(--analysis-action-hover); background: var(--analysis-action-hover); }
+.analysis-content .button { border-color: var(--analysis-accent); background: var(--analysis-accent); color: var(--analysis-inverse); font-family: var(--analysis-body-font); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.4; }
+.analysis-content .button:hover { border-color: var(--analysis-action-hover); background: var(--analysis-action-hover); }
 .analysis-content .button--light-outline { background: transparent; color: var(--analysis-ink); }
 .analysis-content .button--light-outline:hover { background: #f8f5f0; }
 
@@ -112,12 +112,6 @@
 .analysis-content .consent { font-size: var(--analysis-caption-size); line-height: 1.5; }
 .analysis-content .consent a { color: var(--analysis-accent-inverse); }
 
-.analysis-footer { color: var(--analysis-inverse-muted); }
-.analysis-footer h2 { color: var(--analysis-inverse); font-size: var(--analysis-caption-size); font-weight: 600; line-height: 1.5; }
-.analysis-footer p, .analysis-footer a { font-size: var(--analysis-caption-size); font-weight: 400; line-height: 1.5; }
-.analysis-footer .footer-bottom p { color: var(--analysis-inverse-muted); }
-.version-link { margin: 30px 0 0; }
-.analysis-footer .version-link a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
 #free-analysis, #system-experience, #contact { scroll-margin-top: 24px; }
 
 /* Keep the original document row; only hide its scrollbar and enable a lightbox. */
